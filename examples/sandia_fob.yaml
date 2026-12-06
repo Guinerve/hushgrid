@@ -1,0 +1,65 @@
+schema_version: "0.1"
+name: sandia-fob
+description: >
+  Reproduction attempt of the Sandia FOB case (Headley, Schenkman, Rosewater, SAND2019-13719C):
+  a 600-person FOB with six 60 kW TQGs over a 180-day deployment from March to August, with a
+  60 kW / 30 kWh battery at 76.87 % round-trip efficiency and no PV (Table II case). The paper's
+  1-minute BCIL load data are not public, so the load here is synthetic. Its two scale
+  parameters were calibrated so that the Force Provider baseline (no storage) matches Sandia's
+  baseline fuel (27,018.19 gal) and TQG run time (8,659.12 h). See docs/validation.md.
+
+time: {step_h: 0.25, horizon_h: 4320, start_hour: 0}
+
+generators:
+  - id: TQG
+    count: 6
+    rated_kw: 60
+    fuel_curve:
+      units: gal_per_h
+      points: [[0.25, 1.86], [0.50, 2.66], [0.75, 3.73], [1.00, 4.66]]
+      basis: "SAND2019-13719C Fig. 1, measured at Army BCIL"
+    min_load_fraction: 0.40     # ODC K_low per TQG (paper, Sec. III-B)
+    max_load_fraction: 0.80     # ODC K_high per TQG (paper, Sec. III-B)
+    start_cost: 0.0
+    min_up_h: 0
+    min_down_h: 0
+
+battery:
+  id: ESS
+  energy_kwh: 30
+  power_kw: 60
+  round_trip_efficiency: 0.7687   # GS Yuasa VRLA, paper Table I
+  soc_min: 0.20                   # assumed; the paper gives no SOC bounds
+  soc_max: 1.00
+  soc_initial: 0.60
+  exclusive_binary: true          # paper constraint (2)
+  terminal: initial
+  basis: "power and RTE of the GS Yuasa unit (paper Table I); 30 kWh per paper Sec. IV-B text"
+
+load:
+  # Calibrated: base_kw and activity_kw were fitted with validation/sandia_fob.py --calibrate
+  profile: {synthetic: {kind: load, base_kw: 40.019, activity_kw: 74.593, hvac_kw_per_degc: 1.0,
+                        hvac_setpoint_c: 22, temperature_c: ambient, noise_kw: 4.0,
+                        noise_tau_h: 0.5, seed: 11}}
+  basis: "synthetic FOB load (base + activity + cooling + AR(1) noise), calibrated to Sandia's baseline; not BCIL data"
+
+ambient:
+  temperature_c: {synthetic: {kind: temperature, start_day_of_year: 60, mean_c: 25,
+                              seasonal_amplitude_c: 10, seasonal_peak_day: 205,
+                              diurnal_amplitude_c: 8, noise_c: 1.5, seed: 2}}
+  background_dba: {constant: 40}
+  basis: "synthetic Middle East March-August temperature; illustrative only"
+
+fuel_model: piecewise   # the paper used an SOS2 piecewise-linear curve
+
+costs:
+  fuel_per_l: 1.0
+  lambda_exposure: 0.0
+  unserved_per_kwh: 50
+  low_load_per_kwh: 1000   # makes the 40 % K_low effectively hard, as in the paper
+
+assumptions:
+  - "Load is synthetic and calibrated to the published baseline, so the baseline match is not a test; the reductions are."
+  - "Battery SOC bounds (0.2 to 1.0) and the DLC dead-band (S_L = 0.2, S_P = 0.9) are assumptions; the paper does not give them."
+  - "Step 15 min for all methods (paper: DLC 1 min; ODC 5 min over 48 days, scaled to 180 days)."
+  - "ODC here is a rolling 36 h horizon committed 24 h at a time with perfect forecasts, not one 48-day solve."

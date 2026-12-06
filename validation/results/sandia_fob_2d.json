@@ -1,0 +1,79 @@
+{
+  "hours": 48.0,
+  "step_h": 0.25,
+  "load_mean_kw": 65.71117480193966,
+  "load_peak_kw": 122.72145073692707,
+  "load_min_kw": 32.007806515400155,
+  "runtime_s": {
+    "rules": 0.004797540605068207,
+    "odc_affine": 0.7485316665843129
+  },
+  "methods": {
+    "baseline": {
+      "fuel_gal": 271.81486614601914,
+      "run_h": 88.0,
+      "cycles": 0.0,
+      "low_load_h": 0.0,
+      "starts": 9,
+      "unserved_kwh": 0.0
+    },
+    "dlc": {
+      "fuel_gal": 269.9428090085879,
+      "run_h": 82.5,
+      "cycles": 1.5934490137163622,
+      "low_load_h": 0.0,
+      "starts": 5,
+      "unserved_kwh": 0.0,
+      "fuel_reduction_pct": 0.6887250737881117,
+      "run_reduction_pct": 6.25
+    },
+    "dlc_sub": {
+      "fuel_gal": 265.172240583867,
+      "run_h": 72.5,
+      "cycles": 6.909926253871286,
+      "low_load_h": 0.0,
+      "starts": 13,
+      "unserved_kwh": 0.0,
+      "fuel_reduction_pct": 2.443805100263988,
+      "run_reduction_pct": 17.613636363636363
+    },
+    "odc_affine": {
+      "fuel_gal": 262.2387137490796,
+      "run_h": 69.5,
+      "cycles": 5.375387682176756,
+      "low_load_h": 0.0,
+      "starts": 122,
+      "unserved_kwh": 0.0,
+      "fuel_reduction_pct": 3.523042184085416,
+      "run_reduction_pct": 21.022727272727273
+    }
+  },
+  "paper": {
+    "baseline": {
+      "fuel_gal": 27018.19,
+      "run_h": 8659.12,
+      "cycles": 0.0
+    },
+    "dlc": {
+      "fuel_gal": 26132.28,
+      "run_h": 7082.47,
+      "cycles": 235.35
+    },
+    "odc": {
+      "fuel_gal": 25978.98,
+      "run_h": 6643.5,
+      "cycles": 290.32
+    }
+  },
+  "load_params": {
+    "kind": "load",
+    "base_kw": 40.019,
+    "activity_kw": 74.593,
+    "hvac_kw_per_degc": 1.0,
+    "hvac_setpoint_c": 22,
+    "temperature_c": "ambient",
+    "noise_kw": 4.0,
+    "noise_tau_h": 0.5,
+    "seed": 11
+  }
+}

@@ -111,14 +111,19 @@ def cmd_pareto(args) -> int:
     write_csv(out / f"{site.name}.pareto.csv", rows)
     write_json(out / f"{site.name}.pareto.json", {"site": site.name, "points": rows})
     lines = [f"# hushgrid Pareto sweep: {site.name}", "",
-             ("| reserve | lambda | fuel (L) | exposure | run (set-h) | silent h | unserved kWh |"
-             " Pareto |"), "|---|---|---|---|---|---|---|---|"]
+             ("| reserve | lambda | fuel (L) | exposure | run (set-h) | silent h | "
+              "reserve shortfall h | unserved kWh | Pareto |"), "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         lines.append(
             f"| {r['reserve_kind']} {r['reserve_level']:g} | {r['lambda']:g} | {r['fuel_l']:,.0f}"
             f" | {r['exposure']:,.2f} | {r['generator_run_h']:,.1f} | {r['silent_h']:,.1f} | "
-            f"{r['unserved_kwh']:,.1f} | {'yes' if r['pareto'] else ''} |")
-    lines += ["", "The exposure index is illustrative and is not a detection model."]
+            f"{r['reserve_shortfall_h']:,.0f} | {r['unserved_kwh']:,.1f} | "
+            f"{'yes' if r['pareto'] else ''} |")
+    lines += ["", ("Pareto: no other point has less or equal fuel, exposure and unserved energy and "
+              "a greater or equal reserve level, with one strict. Reserve shortfall hours are "
+              "intervals where the battery held less than the requirement (penalised, not "
+              "forbidden)."), "", ("The exposure index is illustrative and is not a detection "
+              "model.")]
     md = "\n".join(lines) + "\n"
     (out / f"{site.name}.pareto.md").write_text(md)
     if args.plot and not try_plot_pareto(out / f"{site.name}.pareto.png", rows):

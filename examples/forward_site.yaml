@@ -1,0 +1,87 @@
+schema_version: "0.1"
+name: forward-site
+description: >
+  Illustrative remote site with three 60 kW diesel sets, 120 kW of PV and a 400 kWh battery,
+  over 4 days at 1 h steps, with two scheduled emission-control (silent) windows and one
+  elevated-threat night. Every number is synthetic or illustrative. It is not a real base.
+
+time: {step_h: 1.0, horizon_h: 96, start_hour: 0}
+
+generators:
+  - id: G
+    count: 3                    # G1, G2, G3
+    rated_kw: 60
+    fuel_curve:
+      units: gal_per_h
+      points: [[0.25, 1.86], [0.50, 2.66], [0.75, 3.73], [1.00, 4.66]]
+      basis: "60 kW TQG fuel curve, Headley et al., SAND2019-13719C, Fig. 1 (measured at Army BCIL)"
+    min_load_fraction: 0.30     # wet-stacking limit used by Sandia
+    max_load_fraction: 1.0
+    start_cost: 2.0             # illustrative, cost units
+    min_up_h: 2
+    min_down_h: 1
+    source_lw_dba: 98           # illustrative: about 70 dBA at 7 m under the proxy's spreading law
+
+pv:
+  capacity_kw: 120
+  profile: {synthetic: {kind: pv, latitude_deg: -12.5, start_day_of_year: 196, clearness: 0.8,
+                        cloud_variability: 0.35, seed: 3}}
+  basis: "synthetic clear-sky PV shape (dry season, 12.5 S) with random daily cloud; not measured"
+
+battery:
+  id: BESS
+  energy_kwh: 400
+  power_kw: 120
+  round_trip_efficiency: 0.88
+  soc_min: 0.15
+  soc_max: 0.95
+  soc_initial: 0.6
+  degradation_cost_per_kwh: 0.02
+  basis: "illustrative Li-ion battery"
+
+load:
+  profile: {synthetic: {kind: load, base_kw: 42, activity_kw: 18, hvac_kw_per_degc: 2.5,
+                        hvac_setpoint_c: 24, temperature_c: ambient, noise_kw: 3, seed: 7}}
+  basis: "synthetic: base load + daytime activity + temperature-driven cooling; not military data"
+
+ambient:
+  temperature_c: {synthetic: {kind: temperature, start_day_of_year: 196, mean_c: 26,
+                              seasonal_amplitude_c: 0, diurnal_amplitude_c: 6, noise_c: 1, seed: 5}}
+  background_dba: {synthetic: {kind: background, day_dba: 45, night_dba: 33}}
+  basis: "synthetic dry-season temperature and an illustrative two-level background noise floor"
+
+exposure:
+  acoustic: {weight: 1.0, reference_radius_m: 200, absorption_db_per_km: 2.0,
+             ground_mean_height_m: 1.5}
+  thermal: {weight: 1.0, tau_h: 0.75, idle_heat_fraction: 0.35, reference_temp_c: 25,
+            contrast_per_degc: 0.03}
+  time_of_day_weight: {night: 1.5, day: 1.0, night_start: 19, night_end: 6}
+
+threat:
+  kind: schedule
+  default: low
+  states:
+    low: {weight: 1.0}
+    elevated: {weight: 4.0}
+    emcon: {weight: 10.0, silent: true}
+  windows:
+    - {start_h: 22, duration_h: 6, state: emcon, notice_h: 4}     # day 1, 22:00 to 04:00
+    - {start_h: 42, duration_h: 12, state: elevated, notice_h: 6}  # day 2, 18:00 to 06:00
+    - {start_h: 73, duration_h: 5, state: emcon, notice_h: 2}     # day 4, 01:00 to 06:00
+
+reserve:
+  enabled: true
+  hours: 4
+  probability: 1.0
+  method: quantile
+
+costs:
+  fuel_per_l: 1.5               # illustrative; the fully burdened cost is far higher and uncertain
+  lambda_exposure: 3.0
+  unserved_per_kwh: 50
+  reserve_shortfall_per_kwh: 5
+
+assumptions:
+  - "All sets share the Sandia TQG fuel curve; the MILP uses its least-squares affine fit, reports use the curve."
+  - "Exposure parameters are illustrative and should be swept; they describe no real sensor."
+  - "Reserve: the battery must cover a 4 h silent period starting at any non-silent interval (T = 4 h, p = 1)."

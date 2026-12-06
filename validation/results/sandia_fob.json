@@ -1,0 +1,90 @@
+{
+  "hours": 4320.0,
+  "step_h": 0.25,
+  "load_mean_kw": 72.69165148349428,
+  "load_peak_kw": 147.96472342872897,
+  "load_min_kw": 27.388849202089972,
+  "runtime_s": {
+    "rules": 0.37715674936771393,
+    "odc_affine": 28.824630458839238,
+    "odc": 434.71559525001794
+  },
+  "methods": {
+    "baseline": {
+      "fuel_gal": 27018.160846582865,
+      "run_h": 8659.0,
+      "cycles": 0.0,
+      "low_load_h": 0.0,
+      "starts": 801,
+      "unserved_kwh": 0.0
+    },
+    "dlc": {
+      "fuel_gal": 26712.160799791818,
+      "run_h": 8054.75,
+      "cycles": 165.46257817926798,
+      "low_load_h": 0.0,
+      "starts": 363,
+      "unserved_kwh": 0.0,
+      "fuel_reduction_pct": 1.1325717117778884,
+      "run_reduction_pct": 6.978288485968356
+    },
+    "dlc_sub": {
+      "fuel_gal": 26414.304525723153,
+      "run_h": 7094.5,
+      "cycles": 702.8412290422397,
+      "low_load_h": 0.0,
+      "starts": 1350,
+      "unserved_kwh": 0.0,
+      "fuel_reduction_pct": 2.2350015764899283,
+      "run_reduction_pct": 18.067906224737268
+    },
+    "odc_affine": {
+      "fuel_gal": 26130.920188140128,
+      "run_h": 6763.0,
+      "cycles": 587.4281988575938,
+      "low_load_h": 0.0,
+      "starts": 1246,
+      "unserved_kwh": 4.846310019956945e-10,
+      "fuel_reduction_pct": 3.2838677046922364,
+      "run_reduction_pct": 21.896292874465875
+    },
+    "odc": {
+      "fuel_gal": 26133.19727097287,
+      "run_h": 6840.0,
+      "cycles": 521.3061448398363,
+      "low_load_h": 0.0,
+      "starts": 19376,
+      "unserved_kwh": 0.0253893695498237,
+      "fuel_reduction_pct": 3.2754397334262753,
+      "run_reduction_pct": 21.007044693382607
+    }
+  },
+  "paper": {
+    "baseline": {
+      "fuel_gal": 27018.19,
+      "run_h": 8659.12,
+      "cycles": 0.0
+    },
+    "dlc": {
+      "fuel_gal": 26132.28,
+      "run_h": 7082.47,
+      "cycles": 235.35
+    },
+    "odc": {
+      "fuel_gal": 25978.98,
+      "run_h": 6643.5,
+      "cycles": 290.32
+    }
+  },
+  "load_params": {
+    "kind": "load",
+    "base_kw": 40.019,
+    "activity_kw": 74.593,
+    "hvac_kw_per_degc": 1.0,
+    "hvac_setpoint_c": 22,
+    "temperature_c": "ambient",
+    "noise_kw": 4.0,
+    "noise_tau_h": 0.5,
+    "seed": 11
+  }
+}
