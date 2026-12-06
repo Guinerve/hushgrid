@@ -1,0 +1,178 @@
+[
+  {
+    "hours": 1344.0,
+    "diesel_off_h": 0.0,
+    "fuel_l": 68772.53890907495,
+    "pv_kwh": 129126.90818684941,
+    "curt_kwh": 51320.470513288354,
+    "load_kwh": 270862.31764554617,
+    "pv_used_kwh": 77806.43767356106,
+    "longest_off_h": 0,
+    "low_load_h": 0.0,
+    "diesel_off_fraction": 0.0,
+    "solar_share": 0.2872545666369862,
+    "curtailed_fraction": 0.3974421074113114,
+    "by_season_off_fraction": {
+      "Jan (wet)": 0.0,
+      "Apr": 0.0,
+      "Jul (dry)": 0.0,
+      "Oct": 0.0
+    },
+    "battery_kwh": 0,
+    "min_load": 0.3
+  },
+  {
+    "hours": 1344.0,
+    "diesel_off_h": 0.0,
+    "fuel_l": 63666.58848720166,
+    "pv_kwh": 129126.90818684941,
+    "curt_kwh": 26029.544222315497,
+    "load_kwh": 270862.31764554617,
+    "pv_used_kwh": 103097.3639645339,
+    "longest_off_h": 0,
+    "low_load_h": 453.0,
+    "diesel_off_fraction": 0.0,
+    "solar_share": 0.3806264557606289,
+    "curtailed_fraction": 0.20158110023551548,
+    "by_season_off_fraction": {
+      "Jan (wet)": 0.0,
+      "Apr": 0.0,
+      "Jul (dry)": 0.0,
+      "Oct": 0.0
+    },
+    "battery_kwh": 0,
+    "min_load": 0.1
+  },
+  {
+    "hours": 1344.0,
+    "diesel_off_h": 832.0,
+    "fuel_l": 46081.70637160826,
+    "pv_kwh": 129126.90818684941,
+    "curt_kwh": 4461.178533644491,
+    "load_kwh": 270862.31764554617,
+    "pv_used_kwh": 124665.72965320491,
+    "longest_off_h": 14,
+    "low_load_h": 0.0,
+    "diesel_off_fraction": 0.6190476190476191,
+    "solar_share": 0.46025497653883346,
+    "curtailed_fraction": 0.034548790769380694,
+    "by_season_off_fraction": {
+      "Jan (wet)": 0.6279761904761905,
+      "Apr": 0.6339285714285714,
+      "Jul (dry)": 0.6011904761904762,
+      "Oct": 0.6130952380952381
+    },
+    "battery_kwh": 500,
+    "min_load": 0.3
+  },
+  {
+    "hours": 1344.0,
+    "diesel_off_h": 837.0,
+    "fuel_l": 46042.79974747067,
+    "pv_kwh": 129126.90818684941,
+    "curt_kwh": 4461.178533644514,
+    "load_kwh": 270862.31764554617,
+    "pv_used_kwh": 124665.72965320488,
+    "longest_off_h": 14,
+    "low_load_h": 0.0,
+    "diesel_off_fraction": 0.6227678571428571,
+    "solar_share": 0.46025497653883335,
+    "curtailed_fraction": 0.03454879076938087,
+    "by_season_off_fraction": {
+      "Jan (wet)": 0.6279761904761905,
+      "Apr": 0.6339285714285714,
+      "Jul (dry)": 0.6101190476190477,
+      "Oct": 0.6190476190476191
+    },
+    "battery_kwh": 500,
+    "min_load": 0.1
+  },
+  {
+    "hours": 1344.0,
+    "diesel_off_h": 857.0,
+    "fuel_l": 44630.11860473544,
+    "pv_kwh": 129126.90818684941,
+    "curt_kwh": 0.0,
+    "load_kwh": 270862.31764554617,
+    "pv_used_kwh": 129126.90818684941,
+    "longest_off_h": 19,
+    "low_load_h": 0.0,
+    "diesel_off_fraction": 0.6376488095238095,
+    "solar_share": 0.4767252577223625,
+    "curtailed_fraction": 0.0,
+    "by_season_off_fraction": {
+      "Jan (wet)": 0.6517857142857143,
+      "Apr": 0.6517857142857143,
+      "Jul (dry)": 0.6130952380952381,
+      "Oct": 0.6339285714285714
+    },
+    "battery_kwh": 1500,
+    "min_load": 0.3
+  },
+  {
+    "hours": 1344.0,
+    "diesel_off_h": 854.0,
+    "fuel_l": 44650.416332717636,
+    "pv_kwh": 129126.90818684941,
+    "curt_kwh": 0.0,
+    "load_kwh": 270862.31764554617,
+    "pv_used_kwh": 129126.90818684941,
+    "longest_off_h": 18,
+    "low_load_h": 0.0,
+    "diesel_off_fraction": 0.6354166666666666,
+    "solar_share": 0.4767252577223625,
+    "curtailed_fraction": 0.0,
+    "by_season_off_fraction": {
+      "Jan (wet)": 0.6517857142857143,
+      "Apr": 0.6488095238095238,
+      "Jul (dry)": 0.6071428571428571,
+      "Oct": 0.6339285714285714
+    },
+    "battery_kwh": 1500,
+    "min_load": 0.1
+  },
+  {
+    "hours": 1344.0,
+    "diesel_off_h": 851.0,
+    "fuel_l": 44643.80305555575,
+    "pv_kwh": 129126.90818684941,
+    "curt_kwh": 0.0,
+    "load_kwh": 270862.31764554617,
+    "pv_used_kwh": 129126.90818684941,
+    "longest_off_h": 20,
+    "low_load_h": 0.0,
+    "diesel_off_fraction": 0.6331845238095238,
+    "solar_share": 0.4767252577223625,
+    "curtailed_fraction": 0.0,
+    "by_season_off_fraction": {
+      "Jan (wet)": 0.6488095238095238,
+      "Apr": 0.6428571428571429,
+      "Jul (dry)": 0.6101190476190477,
+      "Oct": 0.6309523809523809
+    },
+    "battery_kwh": 3000,
+    "min_load": 0.3
+  },
+  {
+    "hours": 1344.0,
+    "diesel_off_h": 852.0,
+    "fuel_l": 44634.4096051386,
+    "pv_kwh": 129126.90818684941,
+    "curt_kwh": 0.0,
+    "load_kwh": 270862.31764554617,
+    "pv_used_kwh": 129126.90818684941,
+    "longest_off_h": 20,
+    "low_load_h": 0.0,
+    "diesel_off_fraction": 0.6339285714285714,
+    "solar_share": 0.4767252577223625,
+    "curtailed_fraction": 0.0,
+    "by_season_off_fraction": {
+      "Jan (wet)": 0.6488095238095238,
+      "Apr": 0.6458333333333334,
+      "Jul (dry)": 0.6101190476190477,
+      "Oct": 0.6309523809523809
+    },
+    "battery_kwh": 3000,
+    "min_load": 0.1
+  }
+]

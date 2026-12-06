@@ -12,7 +12,8 @@ This script uses a civilian remote-community-style site with synthetic load and 
 no exposure price, fuel-only objective) and checks two qualitative statements:
 
 1. Without storage (no grid-forming battery) a set must always run, so diesel-off hours are
-   zero. With a battery, diesel-off hours appear and grow with battery size.
+   zero. With a battery, diesel-off hours appear (and the script reports how they change with
+   battery size).
 2. Without storage, lowering the minimum load from 30 % to 10 % (a "low load capable" set)
    cuts PV curtailment and raises the solar share.
 
