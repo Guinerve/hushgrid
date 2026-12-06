@@ -45,9 +45,8 @@ def cmd_run(args) -> int:
     m = evaluate(site, sched)
     lam = sched.lambda_exposure
     m["objective"] = objective_value(site, sched, m, lam)
-    stem = out / f"{site.name}.run"
     write_csv(out / f"{site.name}.schedule.csv", sched.rows())
-    write_json(stem.with_suffix(".json"), {
+    write_json(out / f"{site.name}.run.json", {
         "site": site.name, "method": sched.method, "lambda": lam, "status": sched.status,
         "notes": sched.notes, "metrics": m, "modes_used": sorted(set(sched.modes)),
     })
@@ -55,7 +54,7 @@ def cmd_run(args) -> int:
     md = summary_md(site, f"hushgrid run ({sched.method}, lambda {lam:g})",
                     {sched.method: m}, f"Modes used: {modes_used}.\n\nNotes: "
                     + ("; ".join(sched.notes) or "none"))
-    stem.with_suffix(".md").write_text(md)
+    (out / f"{site.name}.run.md").write_text(md)
     if args.plot and not try_plot(out / f"{site.name}.run.png", site, {sched.method: sched}):
         print("matplotlib not installed; no plot (install the 'plot' extra)", file=sys.stderr)
     print(md)

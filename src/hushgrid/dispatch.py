@@ -132,6 +132,7 @@ def dispatch(
     expected_weights: np.ndarray | None = None,
     reserve_kwh: np.ndarray | None = None,
     initial: InitialState | None = None,
+    terminal_soc_kwh: float | None = None,
     time_limit: float | None = 60.0,
     mip_rel_gap: float = 5e-3,
     method: str = "milp",
@@ -152,6 +153,9 @@ def dispatch(
         constraints still come from ``threat_path``.
     reserve_kwh: optional reserve requirement per interval (kWh above SOC_min).
     initial: plant state at the start. Default: from the site.
+    terminal_soc_kwh: stored energy the battery should end with (soft, penalised at the
+        unserved-energy price). Default: the starting energy. Applies when the battery's
+        ``terminal`` is ``"initial"``.
     """
     t0 = time.perf_counter()
     dt = site.dt_h
@@ -219,11 +223,13 @@ def dispatch(
               if B else 0)
     v = m.var("v", (B, n), 0, np.array([[sizes[bi]] * n for bi in range(B)]) if B else 0)
     w = m.var("w", (B, n), 0, np.array([[sizes[bi]] * n for bi in range(B)]) if B else 0)
+    low = m.var("low", (B, n), 0, np.inf)
+    m.cost(low, c.low_load_per_kwh * dt)
     for bi, blk in enumerate(blocks):
         g = rep[bi]
         n0 = sum(1 for gi in blk if init.on[gi])
         for t in range(n):
-            m.ge([(p[bi, t], 1), (u[bi, t], -g.p_min_kw)], 0)
+            m.ge([(p[bi, t], 1), (low[bi, t], 1), (u[bi, t], -g.p_min_kw)], 0)
             m.le([(p[bi, t], 1), (u[bi, t], -g.p_max_kw)], 0)
             terms = [(u[bi, t], 1), (v[bi, t], -1), (w[bi, t], 1)]
             if t == 0:
@@ -314,7 +320,8 @@ def dispatch(
         m.cost(ch, 1e-6)
         if bat.terminal == "initial":
             term = m.var("term_short", (1,), 0, np.inf)
-            m.ge([(s[n], 1), (term[0], 1)], s0)
+            target = s0 if terminal_soc_kwh is None else min(terminal_soc_kwh, smax)
+            m.ge([(s[n], 1), (term[0], 1)], target)
             m.cost(term, c.unserved_per_kwh)
         applies = reserve_kwh > 1e-9
         if applies.any():

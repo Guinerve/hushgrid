@@ -67,6 +67,7 @@ def run_mpc(
     raw = reserve_raw(site)
     reserve_real = reserve_for(site, real, raw)
     init = InitialState.from_site(site)
+    soc_target = init.soc_kwh  # every window aims to end at the site's starting energy
     rng = np.random.default_rng(0 if seed is None else seed)
     th = site.threat
     out: Schedule | None = None
@@ -98,7 +99,7 @@ def run_mpc(
         plan = dispatch(
             plan_site, k * dt, _slice_allowed(allowed_modes, t, k, n), lam=lam, start=t,
             threat_path=fpath, expected_weights=expected, reserve_kwh=res, initial=init,
-            time_limit=time_limit, mip_rel_gap=mip_rel_gap, method="mpc",
+            terminal_soc_kwh=soc_target, time_limit=time_limit, mip_rel_gap=mip_rel_gap, method="mpc",
         )
         c = min(cm, k)
         piece = _commit(site, plan, t, c, real, reserve_real, init)

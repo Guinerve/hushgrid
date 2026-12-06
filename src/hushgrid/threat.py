@@ -74,8 +74,15 @@ class MarkovChain:
         ratio = dt_h / self.matrix_step_h
         if abs(ratio - round(ratio)) < 1e-9:
             return np.linalg.matrix_power(p, round(ratio))
+        # Sub-step (or non-integer) ratio: use the matrix logarithm. Not every Markov matrix has
+        # a valid root (the "embedding problem"); refuse rather than silently distort it.
         q = np.real(logm(p)) / self.matrix_step_h
         pd = np.real(expm(q * dt_h))
+        if pd.min() < -1e-6:
+            raise ValueError(
+                f"the threat transition matrix has no valid Markov root for a {dt_h:g} h step; "
+                "give the matrix at the site step (markov.matrix_step_h)"
+            )
         pd = np.clip(pd, 0.0, None)
         return pd / pd.sum(axis=1, keepdims=True)
 

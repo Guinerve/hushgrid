@@ -153,7 +153,16 @@ def objective_value(site: Site, sched: Schedule, m: dict, lam: float) -> float:
         + c.unserved_per_kwh * m["unserved_kwh"]
         + c.reserve_shortfall_per_kwh * short
         + c.curtailment_per_kwh * m["pv_curtailed_kwh"]
+        + c.low_load_per_kwh * _below_min_kwh(site, sched)
     )
+
+
+def _below_min_kwh(site: Site, sched: Schedule) -> float:
+    total = 0.0
+    for i, g in enumerate(site.generators):
+        gap = np.where(sched.on[:, i], np.maximum(g.p_min_kw - sched.p_gen[:, i], 0.0), 0.0)
+        total += float(gap.sum() * site.dt_h)
+    return total
 
 
 def _start_cost(site: Site, sched: Schedule) -> float:

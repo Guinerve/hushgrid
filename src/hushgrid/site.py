@@ -80,6 +80,10 @@ class Costs:
     unserved_per_kwh: float = 50.0
     reserve_shortfall_per_kwh: float = 5.0
     curtailment_per_kwh: float = 0.0
+    #: Penalty per kWh that a running set delivers below its minimum load. The minimum load is
+    #: soft so that a model with no other way to balance stays feasible; such hours show up in
+    #: the low-load metric. Set it very high to make the limit effectively hard.
+    low_load_per_kwh: float = 5.0
 
 
 @dataclass(frozen=True)
