@@ -219,9 +219,9 @@ def fig_hero(d: SiteRun, t: Theme):
     a1.set_ylabel("Power (kW)")
     a1.tick_params(labelbottom=False)
     fig.suptitle(
-        f"The MILP runs sets {d.m_milp['generator_run_h']:.0f} set-hours (rule: "
-        f"{d.m_rule['generator_run_h']:.0f}) and is below the reserve floor "
-        f"{d.m_milp['reserve_shortfall_h']:.0f} h (rule: {d.m_rule['reserve_shortfall_h']:.0f})",
+        f"The MILP needs {d.m_milp['generator_run_h']:.0f} set-hours (rule: "
+        f"{d.m_rule['generator_run_h']:.0f}) and drops below the reserve floor for "
+        f"{d.m_milp['reserve_shortfall_h']:.0f} h (rule: {d.m_rule['reserve_shortfall_h']:.0f} h)",
         x=0.01, ha="left", fontsize=BASE_PT + 1, fontweight="bold", color=t.ink)
 
     # 2. generator run bands: sets running per interval, one lane per method
