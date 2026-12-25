@@ -442,7 +442,7 @@ def fig_pipeline(d: SiteRun, t: Theme):
     silent = sum(1 for w in d.windows if w[2] == "emcon")
     fig, ax = plt.subplots(figsize=(WIDTH_IN, 3.7), layout="constrained")
     ax.set_xlim(0, 3)
-    ax.set_ylim(-0.14, 2.06)
+    ax.set_ylim(-0.21, 2.12)
     ax.axis("off")
     g = s.generators[0]
     boxes = [
@@ -491,11 +491,11 @@ def fig_pipeline(d: SiteRun, t: Theme):
                                      lw=1.1, shrinkA=2, shrinkB=2))
     # optional input from Faultline
     y5 = centres[4][3]
-    ax.text(1.5, -0.13, "optional: allowed_modes = modes Faultline has verified",
+    ax.text(1.5, -0.2, "optional: allowed_modes = modes Faultline has verified",
             ha="center", va="bottom", fontsize=BASE_PT - 2.5, color=t.muted, style="italic")
-    ax.add_patch(FancyArrowPatch((1.5, -0.06), (1.5, y5), arrowstyle="-|>", mutation_scale=9,
+    ax.add_patch(FancyArrowPatch((1.5, -0.1), (1.5, y5), arrowstyle="-|>", mutation_scale=9,
                                  color=t.muted, lw=0.9, ls=(0, (2, 2)), shrinkA=0, shrinkB=1))
-    ax.text(0, 2.05, "How hushgrid builds a schedule (counts from examples/forward_site.yaml)",
+    ax.text(0.07, 2.11, "How hushgrid builds a schedule (counts from examples/forward_site.yaml)",
             fontweight="bold", color=t.ink, fontsize=BASE_PT + 1, va="top")
     return fig, used, n_modes
 
@@ -546,7 +546,7 @@ def fig_proxy(site, pd_: ProxyData, t: Theme):
         a1.plot([rad], [bg], "o", color=t.ink, ms=4.5)
         a1.text(rad * 1.12, bg + 1.2, f"{name} floor {bg:.0f} dBA:\nradius {rad:,.0f} m",
                 fontsize=BASE_PT - 2.5, color=t.ink, va="bottom")
-    a1.text(11, 69, f"one set, L_w {pd_.lw:.0f} dBA", color=t.accent,
+    a1.text(11, 69, f"one set, {pd_.lw:.0f} dBA sound power", color=t.accent,
             fontsize=BASE_PT - 2, fontweight="bold", va="bottom")
     a1.set_xscale("log")
     a1.set_xlim(5, 5000)

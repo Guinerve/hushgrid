@@ -259,7 +259,7 @@ hushgrid does not import Faultline. `hushgrid modes site.yaml` prints the modes 
 
 ## Project family
 
-hushgrid is the second of four related tools. They are private for now.
+hushgrid is the second of four related tools.
 
 * [faultline](https://github.com/Guinerve/faultline): checks low-voltage protection coordination in every operating mode of an inverter-dominated microgrid, and lists the modes that pass.
 * [boardcheck](https://github.com/Guinerve/boardcheck): makes draft design-verification records for LV switchboards, and turns a DXF single-line diagram into a Faultline network file.
